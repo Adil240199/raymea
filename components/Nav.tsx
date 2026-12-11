@@ -28,8 +28,8 @@ export default function Nav() {
       }`}
     >
       <nav aria-label="Main navigation" className="mx-auto flex max-w-shell items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="group flex items-baseline gap-2" aria-label="ARAY — back to top">
-          <span className="font-display text-2xl font-semibold tracking-[0.18em] text-ink">ARAY</span>
+        <a href="#top" className="group flex items-baseline gap-2" aria-label="RAYMEA — back to top">
+          <span className="font-display text-2xl font-semibold tracking-[0.18em] text-ink">RAYMEA</span>
           <span className="hidden text-[11px] font-semibold uppercase tracking-[0.24em] text-deepaccent sm:inline">
             Across borders
           </span>
