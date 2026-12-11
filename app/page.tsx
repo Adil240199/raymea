@@ -92,7 +92,7 @@ export default function Home() {
             </p>
 
             <h1 className="mt-6 font-display text-[clamp(4.5rem,16vw,9.5rem)] font-medium leading-[0.9] tracking-[0.06em] text-ink">
-              <AnimatedLetters word="ARAY" />
+              <AnimatedLetters word="RAYMEA" />
             </h1>
 
             <p className="mt-6 max-w-xl font-display text-2xl font-medium italic leading-snug text-inksoft sm:text-[2rem]">
@@ -187,7 +187,7 @@ export default function Home() {
             <Reveal delay={0.1}>
               <div className="space-y-5 leading-relaxed text-inksoft">
                 <p>
-                  Aray is an international-minded professional whose background combines education connected to
+                  Raymea is an international-minded professional whose background combines education connected to
                   standardization, certification and finance with hands-on experience across several business-related
                   fields.
                 </p>
@@ -249,7 +249,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Professional Interests"
               title="Where I am heading"
-              intro="These are professional interests and potential development directions — not confirmed expertise. Each one is a field Aray is exploring and growing into."
+              intro="These are professional interests and potential development directions — not confirmed expertise. Each one is a field Raymea is exploring and growing into."
             />
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
@@ -304,7 +304,7 @@ export default function Home() {
                   A personalized digital workspace, made for one person.
                 </h3>
                 <p className="mt-4 leading-relaxed text-inksoft">
-                  A custom PWA application developed specifically for Aray — a personalized digital workspace for
+                  A custom PWA application developed specifically for Raymea — a personalized digital workspace for
                   organizing personal context, goals, knowledge, career development and decisions.
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-inksoft">
@@ -379,7 +379,7 @@ export default function Home() {
                 Always learning, always growing
               </h2>
               <p className="mt-4 leading-relaxed text-warmwhite/80">
-                Continuous professional development is a direction, not a claim. These are the areas Aray is
+                Continuous professional development is a direction, not a claim. These are the areas Raymea is
                 interested in developing — no specific tool expertise is claimed here.
               </p>
             </div>
@@ -438,7 +438,7 @@ export default function Home() {
 
       <footer className="border-t border-rose/60 py-8">
         <div className="mx-auto flex max-w-shell flex-col items-center justify-between gap-3 px-5 text-sm text-muted sm:flex-row sm:px-8">
-          <p>© 2026 ARAY</p>
+          <p>© 2026 RAYMEA</p>
           <p className="font-display italic">Designed with intention.</p>
           <a href="#top" className="font-semibold text-ink transition-colors hover:text-deepaccent">
             Back to top ↑

@@ -7,18 +7,18 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "ARAY — Building a future across borders, business and ideas",
+  title: "RAYMEA — Building a future across borders, business and ideas",
   description,
-  keywords: ["ARAY", "international business", "finance", "operations", "HR", "personal brand"],
-  authors: [{ name: "ARAY" }],
+  keywords: ["RAYMEA", "international business", "finance", "operations", "HR", "personal brand"],
+  authors: [{ name: "RAYMEA" }],
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "ARAY — Building a future across borders, business and ideas",
+    title: "RAYMEA — Building a future across borders, business and ideas",
     description,
-    siteName: "ARAY",
+    siteName: "RAYMEA",
   },
-  twitter: { card: "summary", title: "ARAY — Building a future across borders, business and ideas", description },
+  twitter: { card: "summary", title: "RAYMEA — Building a future across borders, business and ideas", description },
   icons: { icon: "/aray_brochure/favicon.svg" },
 };
 
