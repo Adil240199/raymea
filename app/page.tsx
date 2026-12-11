@@ -5,9 +5,12 @@ import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import Marquee from "@/components/Marquee";
-import ScrollAirplane from "@/components/Airplane";
+import { PageAirplane } from "@/components/Airplane";
 import Timeline from "@/components/Timeline";
 import FlightMap from "@/components/FlightMap";
+import HeroVideo from "@/components/HeroVideo";
+import Magnetic from "@/components/Magnetic";
+import TiltCard from "@/components/TiltCard";
 
 const INTERESTS = [
   {
@@ -65,18 +68,20 @@ export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const heroVisualY = useTransform(scrollYProgress, [0, 1], [0, -48]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.35]);
 
   return (
     <div id="top" className="min-h-screen bg-warmwhite text-ink">
       <Nav />
+      <PageAirplane />
 
       {/* ---------- HERO ---------- */}
       <section aria-label="Introduction" className="relative overflow-hidden pt-28 sm:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-blush blur-3xl" />
-          <div className="absolute -right-24 top-64 h-96 w-96 rounded-full bg-rose/60 blur-3xl" />
-          <div className="absolute left-1/3 top-96 h-64 w-64 rounded-full bg-cream blur-3xl" />
+          <div className="animate-blob absolute -left-32 top-20 h-80 w-80 rounded-full bg-blush blur-3xl" />
+          <div className="animate-blob absolute -right-24 top-64 h-96 w-96 rounded-full bg-rose/60 blur-3xl [animation-delay:-6s]" />
+          <div className="animate-blob absolute left-1/3 top-96 h-64 w-64 rounded-full bg-cream blur-3xl [animation-delay:-12s]" />
         </div>
 
         <div ref={heroRef} className="relative mx-auto grid max-w-shell items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
@@ -91,7 +96,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl font-display text-2xl font-medium italic leading-snug text-inksoft sm:text-[2rem]">
-              Building a future across borders, business and ideas.
+              Building a future <span className="text-shimmer not-italic">across borders</span>, business and ideas.
             </p>
 
             <p className="mt-5 max-w-xl leading-relaxed text-inksoft">
@@ -101,13 +106,16 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#journey"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-warmwhite transition-all duration-300 hover:scale-[1.03] hover:bg-deepaccent"
-              >
-                Discover My Journey
-                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-              </a>
+              <Magnetic>
+                <a
+                  href="#journey"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-deepaccent px-7 py-3.5 text-sm font-semibold text-warmwhite transition-all duration-300 hover:scale-[1.03] hover:bg-vivid"
+                >
+                  <span aria-hidden="true" className="animate-shine pointer-events-none absolute inset-y-0 w-1/4 bg-white/30" />
+                  <span className="relative">Discover My Journey</span>
+                  <span aria-hidden="true" className="relative transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                </a>
+              </Magnetic>
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-white/70 px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:scale-[1.03] hover:border-deepaccent hover:text-deepaccent"
@@ -131,38 +139,32 @@ export default function Home() {
             </dl>
           </motion.div>
 
-          {/* Hero visual — real Canva artwork in the ARAY palette */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-sm lg:max-w-none"
-          >
-            <div className="overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-rose/70 shadow-[0_28px_60px_rgba(184,92,112,0.18)]">
-              <img
-                src="/aray_brochure/hero-arch.webp"
-                alt="Elegant arch illustration in blush pink with gold botanical line art and a paper airplane"
-                width={577}
-                height={1264}
-                fetchPriority="high"
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="animate-float absolute -left-4 top-16 rounded-2xl border border-rose/60 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm sm:-left-8">
-              <p className="font-display text-lg font-medium italic text-ink">Kazakhstan → Hungary</p>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Across borders</p>
-            </div>
-            <div className="animate-float-slow absolute -right-3 bottom-20 rounded-2xl border border-rose/60 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm sm:-right-6">
-              <p className="font-display text-lg font-medium italic text-ink">Business · Finance</p>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Growth &amp; Strategy</p>
-            </div>
-            <p className="mt-4 text-center font-display text-5xl text-outline select-none" aria-hidden="true">
-              A
-            </p>
+          {/* Hero visual — looping video inside the arch (poster image for reduced motion / no video) */}
+          <motion.div style={{ y: heroVisualY }} className="relative mx-auto w-full max-w-sm lg:max-w-none">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              <div className="relative aspect-[577/1264] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-line shadow-[0_28px_60px_rgba(142,42,68,0.25)]">
+                <HeroVideo />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-deepaccent/20 via-transparent to-transparent" />
+              </div>
+              <div className="animate-float absolute -left-4 top-16 rounded-2xl border border-line bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 sm:-left-8">
+                <p className="font-display text-lg font-medium italic text-ink">Kazakhstan → Hungary</p>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Across borders</p>
+              </div>
+              <div className="animate-float-slow absolute -right-3 bottom-20 rounded-2xl border border-line bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 sm:-right-6">
+                <p className="font-display text-lg font-medium italic text-ink">Business · Finance</p>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Growth &amp; Strategy</p>
+              </div>
+              <p className="mt-4 text-center font-display text-5xl text-outline select-none" aria-hidden="true">
+                A
+              </p>
+            </motion.div>
           </motion.div>
         </div>
-
-        <ScrollAirplane className="mt-2" />
       </section>
 
       <Marquee />
@@ -252,8 +254,9 @@ export default function Home() {
           </Reveal>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {INTERESTS.map((c, i) => (
-              <Reveal key={c.n} delay={i * 0.08}>
-                <article className="group h-full rounded-3xl border border-rose/60 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-deepaccent/40 hover:shadow-[0_20px_45px_rgba(184,92,112,0.16)] sm:p-8">
+              <Reveal key={c.n} delay={i * 0.08} className="h-full">
+                <TiltCard className="h-full">
+                <article className="group h-full rounded-3xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-vivid/50 hover:shadow-[0_20px_45px_rgba(142,42,68,0.22)] sm:p-8">
                   <div className="flex items-baseline justify-between">
                     <span className="font-display text-4xl font-medium text-rose transition-colors duration-300 group-hover:text-deepaccent">
                       {c.n}
@@ -263,6 +266,7 @@ export default function Home() {
                   <h3 className="mt-5 font-display text-2xl font-medium text-ink">{c.title}</h3>
                   <p className="mt-3 leading-relaxed text-inksoft">{c.text}</p>
                 </article>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -280,7 +284,8 @@ export default function Home() {
             />
           </Reveal>
           <Reveal delay={0.1} className="mt-12">
-            <article className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-rose/60 bg-white shadow-[0_24px_60px_rgba(184,92,112,0.14)] lg:grid-cols-2">
+            <TiltCard>
+            <article className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_24px_60px_rgba(142,42,68,0.2)] transition-shadow duration-300 hover:shadow-[0_28px_70px_rgba(142,42,68,0.28)] lg:grid-cols-2">
               <div className="relative bg-cream">
                 <img
                   src="/aray_brochure/app-cover.webp"
@@ -325,12 +330,17 @@ export default function Home() {
                 </div>
               </div>
             </article>
+            </TiltCard>
           </Reveal>
         </div>
       </section>
 
       {/* ---------- INTERNATIONAL ---------- */}
-      <section id="international" aria-label="International mindset" className="scroll-mt-24 overflow-hidden py-20 sm:py-28">
+      <section id="international" aria-label="International mindset" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="animate-blob absolute -left-24 top-10 h-72 w-72 rounded-full bg-blush blur-3xl" />
+          <div className="animate-blob absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-rose/50 blur-3xl [animation-delay:-9s]" />
+        </div>
         <div className="mx-auto max-w-shell px-5 sm:px-8">
           <Reveal>
             <SectionHeading
@@ -342,7 +352,6 @@ export default function Home() {
           <Reveal delay={0.1} className="mt-12">
             <FlightMap />
           </Reveal>
-          <ScrollAirplane className="mt-4" />
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {[
               ["Kazakhstan", "Where the professional journey began."],
