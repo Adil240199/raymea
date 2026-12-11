@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 
 export type TimelineStep = {
   area: string;
@@ -45,16 +45,29 @@ const STEPS: TimelineStep[] = [
 export default function Timeline() {
   const [active, setActive] = useState(0);
   const step = STEPS[active];
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 0.85", "end 0.45"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   return (
     <div>
-      <ol className="relative flex flex-col gap-3 sm:grid sm:grid-cols-5 sm:gap-4" role="list">
+      {/* Scroll progress line that fills as you move through the timeline */}
+      <div aria-hidden="true" className="relative mb-6 h-1 overflow-hidden rounded-full bg-rose/70">
+        <motion.div style={{ scaleX: progress }} className="h-full origin-left rounded-full bg-gradient-to-r from-deepaccent via-vivid to-gold" />
+      </div>
+      <ol ref={listRef} className="relative flex flex-col gap-3 sm:grid sm:grid-cols-5 sm:gap-4" role="list">
         <span aria-hidden="true" className="absolute left-[19px] top-4 bottom-4 w-px bg-rose sm:hidden" />
         {STEPS.map((s, i) => {
           const isActive = i === active;
           return (
-            <li key={s.title} className="relative">
-              <button
+            <motion.li
+              key={s.title}
+              className="relative"
+              initial={{ opacity: 0, scale: 0.92, y: 18 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ type: "spring", stiffness: 220, damping: 18, delay: i * 0.06 }}
+            >              <button
                 type="button"
                 onClick={() => setActive(i)}
                 aria-pressed={isActive}
@@ -79,7 +92,7 @@ export default function Timeline() {
                   <span className="mt-1 block font-display text-lg font-medium leading-snug text-ink">{s.title}</span>
                 </span>
               </button>
-            </li>
+            </motion.li>
           );
         })}
       </ol>
