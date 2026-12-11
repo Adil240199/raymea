@@ -288,7 +288,7 @@ export default function Home() {
             <article className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_24px_60px_rgba(142,42,68,0.2)] transition-shadow duration-300 hover:shadow-[0_28px_70px_rgba(142,42,68,0.28)] lg:grid-cols-2">
               <div className="relative bg-cream">
                 <img
-                  src="/aray_brochure/app-cover.webp"
+                  src="/raymea/app-cover.webp"
                   alt="Illustration of the Personal Digital Application — a smartphone showing an abstract personal workspace with cards for goals, notes and calendar"
                   loading="lazy"
                   width={733}

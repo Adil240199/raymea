@@ -10,7 +10,7 @@ export default function HeroVideo() {
   if (reduce) {
     return (
       <img
-        src="/aray_brochure/hero-arch.webp"
+        src="/raymea/hero-arch.webp"
         alt="Elegant arch illustration in blush pink with gold botanical line art and a paper airplane"
         width={577}
         height={1264}
@@ -26,12 +26,12 @@ export default function HeroVideo() {
       loop
       playsInline
       preload="metadata"
-      poster="/aray_brochure/hero-arch.webp"
+      poster="/raymea/hero-arch.webp"
       aria-label="Animated blush-pink arch: a paper airplane glides across, petals drift and light shimmers"
     >
-      <source src="/aray_brochure/hero-loop.mp4" type="video/mp4" />
+      <source src="/raymea/hero-loop.mp4" type="video/mp4" />
       <img
-        src="/aray_brochure/hero-arch.webp"
+        src="/raymea/hero-arch.webp"
         alt="Elegant arch illustration in blush pink with gold botanical line art and a paper airplane"
         width={577}
         height={1264}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://adil240199.github.io/aray_brochure";
+const siteUrl = "https://adil240199.github.io/raymea";
 const description =
   "An international-minded professional with experience across HR, education, quality control and administrative operations, exploring the intersection of business, finance and international development.";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "RAYMEA",
   },
   twitter: { card: "summary", title: "RAYMEA — Building a future across borders, business and ideas", description },
-  icons: { icon: "/aray_brochure/favicon.svg" },
+  icons: { icon: "/raymea/favicon.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

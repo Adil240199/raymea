@@ -2,7 +2,7 @@
 
 A premium, editorial personal brand website for **RAYMEA** — “Building a future across borders, business and ideas.”
 
-- **Live site (GitHub Pages):** https://adil240199.github.io/aray_brochure
+- **Live site (GitHub Pages):** https://adil240199.github.io/raymea
 - **Stack:** Next.js 14 + TypeScript + Tailwind CSS 3 + Framer Motion, static export (`output: "export"`), deployed via GitHub Actions to GitHub Pages.
 
 ## Sections

@@ -10,7 +10,7 @@ export default function FlightMap() {
   return (
     <figure className="relative overflow-hidden rounded-3xl border border-rose/60 bg-palerose shadow-[0_20px_50px_rgba(184,92,112,0.12)]">
       <img
-        src="/aray_brochure/world-map.webp"
+        src="/raymea/world-map.webp"
         alt="Dotted world map in soft rose tones"
         loading="lazy"
         width={1400}
