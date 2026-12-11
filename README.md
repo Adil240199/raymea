@@ -1,13 +1,13 @@
-# ARAY — Personal Professional Brand Website
+# RAYMEA — Personal Professional Brand Website
 
-A premium, editorial personal brand website for **ARAY** — “Building a future across borders, business and ideas.”
+A premium, editorial personal brand website for **RAYMEA** — “Building a future across borders, business and ideas.”
 
 - **Live site (GitHub Pages):** https://adil240199.github.io/aray_brochure
 - **Stack:** Next.js 14 + TypeScript + Tailwind CSS 3 + Framer Motion, static export (`output: "export"`), deployed via GitHub Actions to GitHub Pages.
 
 ## Sections
 
-- **Hero** — animated ARAY typography, headline, CTAs, real Canva artwork (`public/hero-arch.webp`: blush-pink arch with gold botanical line art and a paper airplane), floating info cards, parallax, scroll-driven airplane.
+- **Hero** — animated RAYMEA typography, headline, CTAs, real Canva artwork (`public/hero-arch.webp`: blush-pink arch with gold botanical line art and a paper airplane), floating info cards, parallax, scroll-driven airplane.
 - **Marquee** — running text strips (“International Mindset • Business & Finance • Growth & Strategy • …”).
 - **About** — concise professional biography (Kazakhstan & Hungary; HR, education, quality control, administrative operations; education connected to standardization, certification and finance).
 - **Journey / Experience** — interactive, clickable five-step timeline of areas of experience (no invented employers, titles or dates).
@@ -16,7 +16,7 @@ A premium, editorial personal brand website for **ARAY** — “Building a futur
 - **International Mindset** — dotted world-map artwork (`public/world-map.webp`) with an animated Kazakhstan → Hungary flight path and labelled pins; scroll-driven airplane.
 - **Personal Development** — focus areas as interests/development only; no tool expertise claimed.
 - **Contact** — “Let’s connect and create new opportunities.” with placeholders (see below).
-- **Footer** — © 2026 ARAY, “Designed with intention.”
+- **Footer** — © 2026 RAYMEA, “Designed with intention.”
 
 ## Visual assets (real, not placeholders)
 
@@ -27,7 +27,7 @@ A premium, editorial personal brand website for **ARAY** — “Building a futur
 | `public/app-cover.webp` | Image generation, phone mockup illustration, resized to 1100 px, WebP q80 | ~19 KB |
 | `public/favicon.svg` | Hand-made “A” monogram in rose | 238 B |
 
-No photos of a real person are used anywhere; all visuals are abstract/editorial illustrations in the ARAY palette (blush pink, pale rose, warm white, cream, deep rose, soft gold).
+No photos of a real person are used anywhere; all visuals are abstract/editorial illustrations in the RAYMEA palette (blush pink, pale rose, warm white, cream, deep rose, soft gold).
 
 ## Run locally
 
