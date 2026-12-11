@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body {
+  background: #FFF9F7;
+  color: #5C2E3A;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #F3D3D8; color: #5C2E3A; }
+:focus-visible { outline: 3px solid #B85C70; outline-offset: 3px; border-radius: 4px; }
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(184, 92, 112, 0.45);
+  color: transparent;
+}
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes float-y-slow { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes dash-flow { to { stroke-dashoffset: -24; } }
+@keyframes fade-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-y-slow 8s ease-in-out infinite; }
+.animate-marquee { animation: marquee-x 32s linear infinite; }
+.animate-dash-flow { stroke-dasharray: 5 7; animation: dash-flow 1.6s linear infinite; }
+.animate-fade-pulse { animation: fade-pulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-float, .animate-float-slow, .animate-marquee, .animate-dash-flow, .animate-fade-pulse { animation: none; }
+}
